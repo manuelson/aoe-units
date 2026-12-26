@@ -1,6 +1,14 @@
 import { supabase } from "@/lib/supabase/server";
 import { routing } from "@/i18n/routing";
 import { UNIT_ID_RE } from "@/lib/unit-id";
+import type {
+  CounterEntry,
+  LineDetail,
+  LineSummary,
+  StatMaxima,
+  Stats,
+  UnitClass,
+} from "@/lib/catalog";
 
 /**
  * localeCompare throws RangeError on an empty-string locale, which takes down the whole
@@ -11,65 +19,6 @@ export function collator(locale: string) {
   const valid = (routing.locales as readonly string[]).includes(locale);
   return new Intl.Collator(valid ? locale : undefined);
 }
-
-export type UnitClass =
-  | "Infantry"
-  | "Archer"
-  | "Cavalry"
-  | "CavalryArcher"
-  | "Siege"
-  | "Naval"
-  | "Monk"
-  | "Other";
-
-/**
- * Fixed display order for classes. Counter lists group by it so the same page reads in
- * the same order in every locale: sorting by translated name alone put Huskarl in one
- * place in English and Huscarle in another in Spanish.
- */
-export const CLASS_ORDER: readonly UnitClass[] = [
-  "Infantry",
-  "Archer",
-  "Cavalry",
-  "CavalryArcher",
-  "Siege",
-  "Naval",
-  "Monk",
-  "Other",
-];
-
-export type Stats = {
-  hp: number | null;
-  attack: number | null;
-  meleeArmor: number | null;
-  pierceArmor: number | null;
-  range: number | null;
-  speed: number | null;
-  cost: Partial<Record<"Food" | "Wood" | "Gold" | "Stone", number>>;
-};
-
-/** One entry per unit line. `name` is the base unit's name in the requested locale. */
-export type LineSummary = {
-  id: string;
-  name: string;
-  civ: string | null;
-  unitClass: UnitClass;
-  isUnique: boolean;
-  /** Every tier in the line, lowest first: Knight, Cavalier, Paladin, Savar. */
-  units: { id: string; name: string }[];
-  counterCount: number;
-};
-
-/** A line on a counter list, plus the note for that specific matchup (most have none). */
-export type CounterEntry = LineSummary & { reason: string | null };
-
-export type LineDetail = LineSummary & {
-  stats: Stats | null;
-  /** Lines that beat this one. */
-  counteredBy: CounterEntry[];
-  /** Lines this one beats. The inverse edge, which the old static data never exposed. */
-  strongAgainst: CounterEntry[];
-};
 
 type Row = {
   id: string;
@@ -124,6 +73,9 @@ export async function getLineIds(): Promise<string[]> {
 }
 
 export async function getLine(id: string, locale: string): Promise<LineDetail | null> {
+  // "%" and "_" are wildcards to ilike: unchecked, one unit answers to endless URLs, each
+  // rendered and cached separately.
+  if (!UNIT_ID_RE.test(id)) return null;
   // Route params arrive lowercased; ids are PascalCase.
   const { data: match } = await supabase.from("unit_line").select("id").ilike("id", id).single();
   if (!match) return null;
@@ -175,11 +127,6 @@ export async function getLine(id: string, locale: string): Promise<LineDetail | 
     ),
   };
 }
-
-export type StatMaxima = Record<
-  "hp" | "attack" | "meleeArmor" | "pierceArmor" | "range" | "speed",
-  number
->;
 
 /** Game-wide maximum per stat, so a meter has a limit to be read against. */
 export async function getStatMaxima(): Promise<StatMaxima> {

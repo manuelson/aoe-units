@@ -2,7 +2,7 @@ import { Link } from "@/i18n/navigation";
 import { LanguageToggle } from "./language-toggle";
 import { ThemeToggle } from "./theme-toggle";
 import { CommandSearch } from "./command-search";
-import type { LineSummary } from "@/lib/queries";
+import type { LineSummary } from "@/lib/catalog";
 
 /**
  * Single-line nav, 64px tall. `lines` present means the compact search sits in the bar.

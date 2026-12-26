@@ -9,7 +9,7 @@ import { rank } from "@/lib/search/rank";
 import { useSearchHistory } from "@/context/search-history";
 import { Portrait } from "@/components/portrait";
 import { CivBadge } from "@/components/civ-badge";
-import type { LineSummary } from "@/lib/queries";
+import type { LineSummary } from "@/lib/catalog";
 import { cn } from "@/lib/utils";
 
 /**

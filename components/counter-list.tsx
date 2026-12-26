@@ -1,7 +1,7 @@
 import { Link } from "@/i18n/navigation";
 import { Portrait } from "@/components/portrait";
 import { CivBadge } from "@/components/civ-badge";
-import { CLASS_ORDER, type CounterEntry } from "@/lib/queries";
+import { CLASS_ORDER, type CounterEntry } from "@/lib/catalog";
 
 /**
  * A list of counter lines, in the same tile language as the browse grid: the portrait is

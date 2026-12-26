@@ -6,7 +6,7 @@ import { CounterFeedback } from "@/components/counter-feedback";
 import { Portrait } from "@/components/portrait";
 import { NewUnitForm } from "./new-unit-form";
 import { ReportForm } from "./report-form";
-import type { LineSummary } from "@/lib/queries";
+import type { LineSummary } from "@/lib/catalog";
 import { cn } from "@/lib/utils";
 
 type Tab = "counter" | "unit" | "report";

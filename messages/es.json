@@ -137,6 +137,7 @@
     "password": "Contraseña",
     "signIn": "Entrar",
     "wrongPassword": "Contraseña incorrecta.",
+    "tooManyAttempts": "Demasiados intentos. Vuelve a probar en 15 minutos.",
     "empty": "Nada pendiente de revisar.",
     "approve": "Aprobar",
     "reject": "Rechazar",

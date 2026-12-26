@@ -30,11 +30,15 @@ export function og(
   return { type: "website", siteName: "AoeUnits", locale, ...rest };
 }
 
+/**
+ * Unit names can come from public suggestions. JSON.stringify leaves "<" alone, so a name
+ * containing "</script>" would close the tag and run as HTML; the escape is still valid JSON.
+ */
 export function JsonLd({ data }: { data: object }) {
   return (
     <script
       type="application/ld+json"
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(data) }}
+      dangerouslySetInnerHTML={{ __html: JSON.stringify(data).replace(/</g, "\\u003c") }}
     />
   );
 }

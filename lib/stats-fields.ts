@@ -1,4 +1,4 @@
-import type { Stats } from "@/lib/queries";
+import type { Stats } from "@/lib/catalog";
 
 /**
  * Single source of truth for which stat fields exist, so the unit page, the correction

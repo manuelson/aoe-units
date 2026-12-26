@@ -4,7 +4,7 @@ import { useEffect, useRef } from "react";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { CivBadge } from "@/components/civ-badge";
-import type { LineSummary } from "@/lib/queries";
+import type { LineSummary } from "@/lib/catalog";
 import { cn } from "@/lib/utils";
 
 /** Below this the gesture is a click, so a card still opens on a shaky press. */

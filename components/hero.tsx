@@ -2,7 +2,7 @@ import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { CommandSearch } from "@/components/command-search";
 import { Portrait } from "@/components/portrait";
-import type { LineSummary } from "@/lib/queries";
+import type { LineSummary } from "@/lib/catalog";
 
 /** Recognisable units, one per class, for the right-hand composition. */
 const SHOWCASE = [

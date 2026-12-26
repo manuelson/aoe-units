@@ -7,7 +7,7 @@ import { ArrowLeft, ExternalLink, Loader2, Plus, Trash2, X } from "lucide-react"
 import { Link } from "@/i18n/navigation";
 import { Portrait } from "@/components/portrait";
 import { StatsEditor } from "@/components/stats-editor";
-import { CLASS_ORDER, type UnitClass } from "@/lib/queries";
+import { CLASS_ORDER, type UnitClass } from "@/lib/catalog";
 import { toFlat, type FlatStats } from "@/lib/stats-fields";
 import { toPascalId } from "@/lib/unit-id";
 import type { AdminEdge, AdminLine, AdminLineRow } from "@/lib/admin-queries";

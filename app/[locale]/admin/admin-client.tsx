@@ -76,7 +76,7 @@ export function SignIn() {
     });
     setBusy(false);
     if (res.ok) router.refresh();
-    else setError(t("admin.wrongPassword"));
+    else setError(t(res.status === 429 ? "admin.tooManyAttempts" : "admin.wrongPassword"));
   }
 
   return (

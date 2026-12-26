@@ -7,7 +7,7 @@ import { Portrait } from "@/components/portrait";
 import { StatsEditor } from "@/components/stats-editor";
 import { rank } from "@/lib/search/rank";
 import type { FlatStats } from "@/lib/stats-fields";
-import type { LineSummary, UnitClass } from "@/lib/queries";
+import type { LineSummary, UnitClass } from "@/lib/catalog";
 import { cn } from "@/lib/utils";
 import { inputClass } from "@/lib/ui";
 

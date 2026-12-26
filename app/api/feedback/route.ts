@@ -35,6 +35,40 @@ type Body = {
 const str = (v: unknown, max: number) =>
   typeof v === "string" && v.trim() ? v.trim().slice(0, max) : null;
 
+const MAX_BODY = 20_000;
+
+/** Rows one client may add per hour. A single counter suggestion can be 40 rows. */
+const HOURLY_LIMIT = {
+  site_report: 10,
+  unit_suggestion: 10,
+  stat_suggestion: 30,
+  counter_suggestion: 120,
+} as const;
+
+/**
+ * Votes are limited by a unique constraint; the review queues had no limit, so one script
+ * could bury them. Fails open: a broken count should not take the forms down with it.
+ */
+async function overLimit(
+  db: ReturnType<typeof serviceClient>,
+  table: keyof typeof HOURLY_LIMIT,
+  hash: string
+) {
+  const { count, error } = await db
+    .from(table)
+    .select("id", { count: "exact", head: true })
+    .eq("ip_hash", hash)
+    .gte("created_at", new Date(Date.now() - 60 * 60 * 1000).toISOString());
+  if (error) console.error(`rate limit check on ${table} failed:`, error);
+  return (count ?? 0) >= HOURLY_LIMIT[table];
+}
+
+const tooMany = () =>
+  NextResponse.json(
+    { error: "too many requests" },
+    { status: 429, headers: { "Retry-After": "3600" } }
+  );
+
 /**
  * The only path that writes community feedback. RLS denies anon writes on every
  * feedback table, so everything here runs with the service role and this handler
@@ -42,9 +76,14 @@ const str = (v: unknown, max: number) =>
  * rate-limit identity.
  */
 export async function POST(req: Request) {
+  const raw = await req.text();
+  if (raw.length > MAX_BODY) {
+    return NextResponse.json({ error: "payload too large" }, { status: 413 });
+  }
+
   let body: Body;
   try {
-    body = (await req.json()) as Body;
+    body = JSON.parse(raw) as Body;
   } catch {
     return NextResponse.json({ error: "invalid json" }, { status: 400 });
   }
@@ -70,6 +109,8 @@ export async function POST(req: Request) {
     if (!message || message.length < 3) {
       return NextResponse.json({ error: "message required" }, { status: 400 });
     }
+
+    if (await overLimit(db, "site_report", hash)) return tooMany();
 
     const { error } = await db.from("site_report").insert({
       message,
@@ -98,6 +139,8 @@ export async function POST(req: Request) {
       typeof body.unitClass === "string" && UNIT_CLASSES.includes(body.unitClass)
         ? body.unitClass
         : "Other";
+
+    if (await overLimit(db, "unit_suggestion", hash)) return tooMany();
 
     // A civ that is not in the table would violate the FK, so drop it instead.
     let civ = str(body.civ, 40);
@@ -141,6 +184,8 @@ export async function POST(req: Request) {
 
     const stats = fromFlat(body.stats);
     if (!stats) return NextResponse.json({ error: "no valid stats" }, { status: 400 });
+
+    if (await overLimit(db, "stat_suggestion", hash)) return tooMany();
 
     const { error } = await db.from("stat_suggestion").insert({
       unit_id: unitId,
@@ -197,6 +242,8 @@ export async function POST(req: Request) {
     if (toAdd.length === 0 && toRemove.length === 0) {
       return NextResponse.json({ error: "no counters given" }, { status: 400 });
     }
+
+    if (await overLimit(db, "counter_suggestion", hash)) return tooMany();
 
     // Only accept ids that really exist; anything else goes in as free text so a
     // typo still reaches the reviewer instead of failing the whole submission.

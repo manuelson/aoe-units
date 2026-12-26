@@ -1,3 +1,5 @@
+// Fails the build if a client component ever pulls this file into the browser bundle.
+import "server-only";
 import { createClient } from "@supabase/supabase-js";
 
 /**

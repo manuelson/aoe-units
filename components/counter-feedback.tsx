@@ -16,7 +16,7 @@ import { Portrait } from "@/components/portrait";
 import { StatsEditor } from "@/components/stats-editor";
 import { rank } from "@/lib/search/rank";
 import { toFlat, changedOnly, type FlatStats } from "@/lib/stats-fields";
-import type { LineSummary, Stats } from "@/lib/queries";
+import type { LineSummary, Stats } from "@/lib/catalog";
 import { cn } from "@/lib/utils";
 
 /**

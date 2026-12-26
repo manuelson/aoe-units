@@ -1,13 +1,36 @@
 import { NextResponse } from "next/server";
 import { revalidatePath } from "next/cache";
 import { serviceClient } from "@/lib/supabase/server";
-import { ADMIN_COOKIE, checkPassword, isAuthed, sessionToken } from "@/lib/admin-auth";
+import {
+  ADMIN_COOKIE,
+  SESSION_SECONDS,
+  checkPassword,
+  isAuthed,
+  sessionToken,
+} from "@/lib/admin-auth";
+import { clientIp } from "@/lib/ip-hash";
+import { loginRetryAfter, recordLoginFailure, sameOrigin } from "@/lib/request-guard";
 import { toPascalId, uniqueLineId } from "@/lib/unit-id";
 
-/** Sign in. Sets an httpOnly cookie holding an HMAC, never the password. */
+/** Sign in. Sets an httpOnly cookie holding a signed expiry, never the password. */
 export async function PUT(req: Request) {
-  const { password } = (await req.json().catch(() => ({}))) as { password?: string };
+  if (!sameOrigin(req)) {
+    return NextResponse.json({ error: "bad origin" }, { status: 403 });
+  }
+
+  const body = (await req.json().catch(() => null)) as { password?: unknown } | null;
+  const password = body?.password;
+
+  const ip = clientIp(req.headers);
+  const retryAfter = loginRetryAfter(ip);
+  if (retryAfter > 0) {
+    return NextResponse.json(
+      { error: "too many attempts" },
+      { status: 429, headers: { "Retry-After": String(retryAfter) } }
+    );
+  }
   if (typeof password !== "string" || !checkPassword(password)) {
+    recordLoginFailure(ip);
     return NextResponse.json({ error: "wrong password" }, { status: 401 });
   }
 
@@ -17,13 +40,17 @@ export async function PUT(req: Request) {
     sameSite: "lax",
     secure: process.env.NODE_ENV === "production",
     path: "/",
-    maxAge: 60 * 60 * 12,
+    maxAge: SESSION_SECONDS,
   });
   return res;
 }
 
 /** Sign out. A 12h cookie on a shared machine needs a way off. */
-export async function DELETE() {
+export async function DELETE(req: Request) {
+  if (!sameOrigin(req)) {
+    return NextResponse.json({ error: "bad origin" }, { status: 403 });
+  }
+
   const res = NextResponse.json({ ok: true });
   res.cookies.set(ADMIN_COOKIE, "", { path: "/", maxAge: 0 });
   return res;
@@ -33,6 +60,9 @@ export async function DELETE() {
 export async function POST(req: Request) {
   if (!(await isAuthed())) {
     return NextResponse.json({ error: "unauthorized" }, { status: 401 });
+  }
+  if (!sameOrigin(req)) {
+    return NextResponse.json({ error: "bad origin" }, { status: 403 });
   }
 
   const { id, action, type } = (await req.json().catch(() => ({}))) as {

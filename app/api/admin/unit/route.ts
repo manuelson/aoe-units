@@ -2,8 +2,9 @@ import { NextResponse } from "next/server";
 import { revalidatePath } from "next/cache";
 import { serviceClient } from "@/lib/supabase/server";
 import { isAuthed } from "@/lib/admin-auth";
+import { sameOrigin } from "@/lib/request-guard";
 import { getLineForAdmin } from "@/lib/admin-queries";
-import { CLASS_ORDER } from "@/lib/queries";
+import { CLASS_ORDER } from "@/lib/catalog";
 import { fromFlat, type FlatStats } from "@/lib/stats-fields";
 import { UNIT_ID_RE } from "@/lib/unit-id";
 import { routing } from "@/i18n/routing";
@@ -33,17 +34,6 @@ type EdgeInput = { lineId?: unknown; reasonEn?: unknown; reasonEs?: unknown };
 
 const text = (v: unknown, max: number) =>
   typeof v === "string" && v.trim() ? v.trim().slice(0, max) : null;
-
-/** Guards against a cross-site form post; the cookie is sameSite=lax, this is belt. */
-function sameOrigin(req: Request) {
-  const origin = req.headers.get("origin");
-  if (!origin) return true;
-  try {
-    return new URL(origin).host === req.headers.get("host");
-  } catch {
-    return false;
-  }
-}
 
 export async function PUT(req: Request) {
   if (!(await isAuthed())) {

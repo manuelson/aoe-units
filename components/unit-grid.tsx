@@ -8,7 +8,7 @@ import { Link } from "@/i18n/navigation";
 import { Portrait } from "@/components/portrait";
 import { CivBadge } from "@/components/civ-badge";
 import { rank } from "@/lib/search/rank";
-import { CLASS_ORDER, type LineSummary, type UnitClass } from "@/lib/queries";
+import { CLASS_ORDER, type LineSummary, type UnitClass } from "@/lib/catalog";
 import { cn } from "@/lib/utils";
 
 export function UnitGrid({

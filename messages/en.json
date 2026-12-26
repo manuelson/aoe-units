@@ -137,6 +137,7 @@
     "password": "Password",
     "signIn": "Sign in",
     "wrongPassword": "Wrong password.",
+    "tooManyAttempts": "Too many attempts. Try again in 15 minutes.",
     "empty": "Nothing waiting for review.",
     "approve": "Approve",
     "reject": "Reject",

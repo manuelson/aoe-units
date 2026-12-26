@@ -7,7 +7,7 @@ import { Link } from "@/i18n/navigation";
 import { Portrait } from "@/components/portrait";
 import { CivBadge } from "@/components/civ-badge";
 import { rank } from "@/lib/search/rank";
-import { CLASS_ORDER, type UnitClass } from "@/lib/queries";
+import { CLASS_ORDER, type UnitClass } from "@/lib/catalog";
 import type { AdminLineRow } from "@/lib/admin-queries";
 import { inputClass } from "@/lib/ui";
 import { cn } from "@/lib/utils";

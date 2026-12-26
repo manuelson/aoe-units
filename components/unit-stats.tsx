@@ -1,7 +1,7 @@
 import Image from "next/image";
 import { getTranslations } from "next-intl/server";
 import { STAT_FIELDS, COST_FIELDS } from "@/lib/stats-fields";
-import type { Stats, StatMaxima } from "@/lib/queries";
+import type { Stats, StatMaxima } from "@/lib/catalog";
 
 /**
  * One meter per stat rather than a bare number grid. A raw "160 HP" is unreadable

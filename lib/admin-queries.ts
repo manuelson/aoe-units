@@ -1,5 +1,6 @@
 import { serviceClient } from "@/lib/supabase/server";
-import { collator, type Stats, type UnitClass } from "@/lib/queries";
+import { collator } from "@/lib/queries";
+import type { Stats, UnitClass } from "@/lib/catalog";
 import { UNIT_ID_RE } from "@/lib/unit-id";
 
 /**
