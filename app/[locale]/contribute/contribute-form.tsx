@@ -6,6 +6,7 @@ import { CounterFeedback } from "@/components/counter-feedback";
 import { Portrait } from "@/components/portrait";
 import { NewUnitForm } from "./new-unit-form";
 import { ReportForm } from "./report-form";
+import { civName } from "@/lib/civ-name";
 import type { LineSummary } from "@/lib/catalog";
 import { cn } from "@/lib/utils";
 
@@ -89,7 +90,7 @@ export function ContributeForm({
                 {lines.map((l) => (
                   <option key={l.id} value={l.id}>
                     {l.name}
-                    {l.civ ? ` (${l.civ})` : ""}
+                    {l.civ ? ` (${civName(t, l.civ)})` : ""}
                   </option>
                 ))}
               </select>

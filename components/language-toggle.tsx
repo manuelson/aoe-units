@@ -3,7 +3,7 @@
 import * as React from "react";
 import { Globe } from "lucide-react";
 import { usePathname } from "next/navigation";
-import { useLocale } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { Button } from "@/components/ui/button";
 import {
   DropdownMenu,
@@ -15,6 +15,7 @@ import {
 export function LanguageToggle() {
   const pathname = usePathname();
   const locale = useLocale();
+  const t = useTranslations();
 
   // ponytail: full navigation, not router.push, because <html lang> and the whole
   // server-rendered tree change with the locale, and a client-side remount of
@@ -28,7 +29,7 @@ export function LanguageToggle() {
       <DropdownMenuTrigger asChild>
         <Button variant="ghost" size="icon">
           <Globe className="h-[1.2rem] w-[1.2rem]" />
-          <span className="sr-only">Toggle language</span>
+          <span className="sr-only">{t("language")}</span>
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end">

@@ -28,7 +28,7 @@
     "emptyTitle": "Nothing matches those filters",
     "emptyBody": "Try a different class, civilization, or spelling.",
     "reset": "Clear filters",
-    "countCiv": "{count} unique units for {civ}"
+    "countCiv": "{count, plural, one {# unique unit} other {# unique units}} for {civ}"
   },
   "class": {
     "Infantry": "Infantry",
@@ -72,6 +72,13 @@
     "noStrongAgainst": "Not listed as a counter to anything yet.",
     "back": "All units",
     "outOf": "out of"
+  },
+  "language": "Toggle language",
+  "theme": {
+    "toggle": "Toggle theme",
+    "light": "Light",
+    "dark": "Dark",
+    "system": "System"
   },
   "notFound": {
     "title": "That unit does not exist",

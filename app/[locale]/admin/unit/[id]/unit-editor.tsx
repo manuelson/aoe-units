@@ -7,6 +7,7 @@ import { ArrowLeft, ExternalLink, Loader2, Plus, Trash2, X } from "lucide-react"
 import { Link } from "@/i18n/navigation";
 import { Portrait } from "@/components/portrait";
 import { StatsEditor } from "@/components/stats-editor";
+import { civOptions } from "@/lib/civ-name";
 import { CLASS_ORDER, type UnitClass } from "@/lib/catalog";
 import { toFlat, type FlatStats } from "@/lib/stats-fields";
 import { toPascalId } from "@/lib/unit-id";
@@ -200,9 +201,9 @@ export function UnitEditor({
               className={inputClass}
             >
               <option value="">{t("newUnit.noCiv")}</option>
-              {civs.map((c) => (
-                <option key={c} value={c}>
-                  {c}
+              {civOptions(t, civs).map((c) => (
+                <option key={c.id} value={c.id}>
+                  {c.name}
                 </option>
               ))}
             </select>

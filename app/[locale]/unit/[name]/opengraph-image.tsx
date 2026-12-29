@@ -1,5 +1,6 @@
 import { ImageResponse } from "next/og";
 import { getTranslations } from "next-intl/server";
+import { civName } from "@/lib/civ-name";
 import { getLine, getLineIds } from "@/lib/queries";
 import { routing } from "@/i18n/routing";
 
@@ -28,7 +29,7 @@ export default async function UnitOgImage({
 
   const heading = line ? line.name : "AoeUnits";
   const subtitle = line
-    ? [t(`class.${line.unitClass}`), line.civ].filter(Boolean).join(" · ")
+    ? [t(`class.${line.unitClass}`), line.civ && civName(t, line.civ)].filter(Boolean).join(" · ")
     : t("seo.homeTitle");
   // Four names is what fits on one line at 32px before it wraps into the padding.
   const counters = line?.counteredBy.slice(0, 4).map((c) => c.name).join(", ");

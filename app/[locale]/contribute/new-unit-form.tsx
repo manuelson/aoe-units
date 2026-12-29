@@ -6,6 +6,7 @@ import { Check, Loader2 } from "lucide-react";
 import { Portrait } from "@/components/portrait";
 import { StatsEditor } from "@/components/stats-editor";
 import { rank } from "@/lib/search/rank";
+import { civOptions } from "@/lib/civ-name";
 import type { FlatStats } from "@/lib/stats-fields";
 import type { LineSummary, UnitClass } from "@/lib/catalog";
 import { cn } from "@/lib/utils";
@@ -127,9 +128,9 @@ export function NewUnitForm({ lines, civs }: { lines: LineSummary[]; civs: strin
             className={inputClass}
           >
             <option value="">{t("newUnit.noCiv")}</option>
-            {civs.map((c) => (
-              <option key={c} value={c}>
-                {c}
+            {civOptions(t, civs).map((c) => (
+              <option key={c.id} value={c.id}>
+                {c.name}
               </option>
             ))}
           </select>

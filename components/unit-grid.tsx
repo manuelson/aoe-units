@@ -8,6 +8,7 @@ import { Link } from "@/i18n/navigation";
 import { Portrait } from "@/components/portrait";
 import { CivBadge } from "@/components/civ-badge";
 import { rank } from "@/lib/search/rank";
+import { civName, civOptions } from "@/lib/civ-name";
 import { CLASS_ORDER, type LineSummary, type UnitClass } from "@/lib/catalog";
 import { cn } from "@/lib/utils";
 
@@ -107,9 +108,9 @@ export function UnitGrid({
               )}
             >
               <option value="">{t("browse.allCivs")}</option>
-              {civs.map((c) => (
-                <option key={c} value={c}>
-                  {c}
+              {civOptions(t, civs).map((c) => (
+                <option key={c.id} value={c.id}>
+                  {c.name}
                 </option>
               ))}
             </select>
@@ -117,7 +118,7 @@ export function UnitGrid({
 
           <p className="font-mono text-xs text-muted-foreground">
             {civ
-              ? t("browse.countCiv", { count: shown.length, civ })
+              ? t("browse.countCiv", { count: shown.length, civ: civName(t, civ) })
               : t("browse.count", { count: shown.length, total: lines.length })}
           </p>
         </div>
@@ -178,7 +179,7 @@ export function UnitGrid({
                 <span className="mt-1 flex items-center gap-1.5 text-[11px] text-muted-foreground">
                   {line.civ && <CivBadge civ={line.civ} size={12} />}
                   <span className="truncate">
-                    {line.civ ?? t(`class.${line.unitClass}`)}
+                    {line.civ ? civName(t, line.civ) : t(`class.${line.unitClass}`)}
                   </span>
                   <span className="ml-auto font-mono tabular-nums">
                     {line.counterCount}

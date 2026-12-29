@@ -12,6 +12,7 @@ import { CivBadge } from "@/components/civ-badge";
 import { CounterList } from "@/components/counter-list";
 import { UnitStats } from "@/components/unit-stats";
 import { CounterFeedback } from "@/components/counter-feedback";
+import { civName } from "@/lib/civ-name";
 import { JsonLd, SITE, alternates, og } from "@/lib/seo";
 
 export const revalidate = 3600;
@@ -28,9 +29,9 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { name, locale } = await params;
   const line = await getLine(name, locale);
-  if (!line) return { title: "Not found", robots: { index: false, follow: false } };
-
   const t = await getTranslations({ locale });
+  if (!line) return { title: t("notFound.title"), robots: { index: false, follow: false } };
+
   // Capped: Skirmisher has 21 counters, and listing them all pushed the description past
   // 400 characters against a ~160 budget. The full list is on the page and in the FAQ block.
   const counters = line.counteredBy.slice(0, 4).map((c) => c.name).join(", ");
@@ -139,7 +140,7 @@ export default async function UnitPage({ params }: PageProps) {
               {line.civ && (
                 <span className="inline-flex items-center gap-1.5 rounded-full bg-secondary py-1 pl-1.5 pr-2.5 text-secondary-foreground">
                   <CivBadge civ={line.civ} size={18} />
-                  {line.civ}
+                  {civName(t, line.civ)}
                 </span>
               )}
               {line.isUnique && (

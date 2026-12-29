@@ -16,6 +16,12 @@ production and never written down, so `0001`–`0005` no longer rebuilt the data
 statement in it is guarded, so re-running it is a no-op. Only `unit_line_tier_uniq` and
 `admin_save_line` are genuinely new.
 
+`0007` adds the 2026 civs and units, with stats from
+[aoe2techtree](https://github.com/SiegeEngineers/aoe2techtree). `0008` adds their counters,
+kept apart because those are a judgement call and may need several passes.
+
+`0009` spells out the Spanish unit names the seed had abbreviated.
+
 The original TypeScript remains in git history if it is ever needed:
 
     git log --diff-filter=D --name-only -- lib/db

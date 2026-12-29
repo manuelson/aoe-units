@@ -9,6 +9,7 @@ import { rank } from "@/lib/search/rank";
 import { useSearchHistory } from "@/context/search-history";
 import { Portrait } from "@/components/portrait";
 import { CivBadge } from "@/components/civ-badge";
+import { civName } from "@/lib/civ-name";
 import type { LineSummary } from "@/lib/catalog";
 import { cn } from "@/lib/utils";
 
@@ -77,7 +78,9 @@ export function CommandSearch({
         <span className="block truncate text-xs text-muted-foreground">
           {line.units.length > 1
             ? line.units.map((u) => u.name).join(" · ")
-            : (line.civ ?? t(`class.${line.unitClass}`))}
+            : line.civ
+              ? civName(t, line.civ)
+              : t(`class.${line.unitClass}`)}
         </span>
       </span>
       <span className="shrink-0 font-mono text-xs text-muted-foreground">

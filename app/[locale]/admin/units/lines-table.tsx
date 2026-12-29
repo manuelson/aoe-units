@@ -7,6 +7,7 @@ import { Link } from "@/i18n/navigation";
 import { Portrait } from "@/components/portrait";
 import { CivBadge } from "@/components/civ-badge";
 import { rank } from "@/lib/search/rank";
+import { civName, civOptions } from "@/lib/civ-name";
 import { CLASS_ORDER, type UnitClass } from "@/lib/catalog";
 import type { AdminLineRow } from "@/lib/admin-queries";
 import { inputClass } from "@/lib/ui";
@@ -55,9 +56,9 @@ export function LinesTable({ lines, civs }: { lines: AdminLineRow[]; civs: strin
             className={cn(inputClass, "w-auto")}
           >
             <option value="">{t("browse.allCivs")}</option>
-            {civs.map((c) => (
-              <option key={c} value={c}>
-                {c}
+            {civOptions(t, civs).map((c) => (
+              <option key={c.id} value={c.id}>
+                {c.name}
               </option>
             ))}
           </select>
@@ -125,7 +126,7 @@ export function LinesTable({ lines, civs }: { lines: AdminLineRow[]; civs: strin
                   {l.civ ? (
                     <span className="inline-flex items-center gap-1.5 text-xs">
                       <CivBadge civ={l.civ} size={14} />
-                      {l.civ}
+                      {civName(t, l.civ)}
                     </span>
                   ) : (
                     <span className="text-xs text-muted-foreground">—</span>

@@ -6,6 +6,7 @@ import { useTranslations } from "next-intl";
 import { Check, X, Loader2, MessageSquareWarning, ArrowRight } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import { Portrait } from "@/components/portrait";
+import { civName } from "@/lib/civ-name";
 import { CivBadge } from "@/components/civ-badge";
 import { inputClass } from "@/lib/ui";
 import { cn } from "@/lib/utils";
@@ -350,7 +351,7 @@ export function Queue({
               {u.civ && (
                 <span className="inline-flex items-center gap-1.5 rounded-full bg-secondary py-0.5 pl-1 pr-2 text-xs text-secondary-foreground">
                   <CivBadge civ={u.civ} size={14} />
-                  {u.civ}
+                  {civName(t, u.civ)}
                 </span>
               )}
               {u.isUnique && (

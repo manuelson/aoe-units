@@ -1,6 +1,8 @@
+import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { Portrait } from "@/components/portrait";
 import { CivBadge } from "@/components/civ-badge";
+import { civName } from "@/lib/civ-name";
 import { CLASS_ORDER, type CounterEntry } from "@/lib/catalog";
 
 /**
@@ -14,6 +16,7 @@ import { CLASS_ORDER, type CounterEntry } from "@/lib/catalog";
  * on the translated name alone put the same list in a different order per locale.
  */
 export function CounterList({ lines }: { lines: CounterEntry[] }) {
+  const t = useTranslations();
   const byClass = [...lines].sort(
     (a, b) => CLASS_ORDER.indexOf(a.unitClass) - CLASS_ORDER.indexOf(b.unitClass)
   );
@@ -39,7 +42,7 @@ export function CounterList({ lines }: { lines: CounterEntry[] }) {
             {line.civ && (
               <span className="mt-1 flex items-center gap-1.5 text-[11px] text-muted-foreground">
                 <CivBadge civ={line.civ} size={12} />
-                <span className="truncate">{line.civ}</span>
+                <span className="truncate">{civName(t, line.civ)}</span>
               </span>
             )}
             {line.reason && (

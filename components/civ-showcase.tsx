@@ -4,6 +4,7 @@ import { useEffect, useRef } from "react";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { CivBadge } from "@/components/civ-badge";
+import { civOptions } from "@/lib/civ-name";
 import type { LineSummary } from "@/lib/catalog";
 import { cn } from "@/lib/utils";
 
@@ -29,9 +30,9 @@ export function CivShowcase({ lines }: { lines: LineSummary[] }) {
   const glide = useRef<number | null>(null);
 
   // Only civs that actually have units, so a card never leads to an empty page.
-  const civs = [...new Set(lines.map((l) => l.civ).filter((c): c is string => !!c))].sort(
-    (a, b) => a.localeCompare(b)
-  );
+  const civs = civOptions(t, [
+    ...new Set(lines.map((l) => l.civ).filter((c): c is string => !!c)),
+  ]);
 
   const stopGlide = () => {
     if (glide.current !== null) cancelAnimationFrame(glide.current);
@@ -109,7 +110,7 @@ export function CivShowcase({ lines }: { lines: LineSummary[] }) {
           "[mask-image:linear-gradient(to_right,transparent,black_3rem,black_calc(100%-3rem),transparent)]"
         )}
       >
-        {civs.map((civ) => (
+        {civs.map(({ id: civ, name }) => (
           <Link
             key={civ}
             href={`/units?civ=${encodeURIComponent(civ)}`}
@@ -132,7 +133,7 @@ export function CivShowcase({ lines }: { lines: LineSummary[] }) {
               )}
             />
             <span className="w-full truncate text-center text-sm font-medium sm:text-base">
-              {civ}
+              {name}
             </span>
           </Link>
         ))}
